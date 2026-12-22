@@ -15,20 +15,6 @@ const DATOS_RESTAURANTE = {
 
 const MENU_SECCIONES = [
   {
-    id: "alitas",
-    titulo: "Alitas",
-    bloqueUnico: {
-      sabores: "FRITAS, EMPANIZADAS, BBQ, TAMARINDO, HABANERO, BUFALO Y MANGO HABANERO.",
-      incluye: "",
-      variantes: [
-        { nombre: "7 PIEZAS", precio: 150 },
-        { nombre: "10 PIEZAS", precio: 185 },
-        { nombre: "14 PIEZAS", precio: 230 },
-        { nombre: "18 PIEZAS", precio: 300 }
-      ]
-    }
-  },
-  {
     id: "boneless",
     titulo: "Boneless",
     bloqueUnico: {
