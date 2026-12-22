@@ -1,0 +1,289 @@
+:root {
+  --barra: #121417;
+  --acento: #1c5373;
+  --acento-oscuro: #143d55;
+  --naranja-linea: #e66118;
+  --fondo: #f7efe3;
+  --tarjeta: #ffffff;
+  --texto: #1f2933;
+  --muted: #52606d;
+  --borde: #e3d8c6;
+  --radio: 10px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+/* Banda superior normal: se desplaza y desaparece al hacer scroll */
+.barra-oscura {
+  position: static;
+  width: 100%;
+  background: var(--barra);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+.barra-oscura__contenido {
+  width: min(1120px, 100% - clamp(1.25rem, 4vw, 2.5rem));
+  margin: 0 auto;
+  padding: clamp(0.9rem, 2.5vw, 1.35rem) 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.marca {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(0.65rem, 2vw, 1.15rem);
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Recorta solo el círculo del logo y oculta el fondo arena */
+.marca__logo {
+  width: clamp(56px, 12vw, 76px);
+  height: clamp(56px, 12vw, 76px);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  background: #000000;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+
+.barra-oscura__info {
+  min-width: 0;
+  max-width: 72ch;
+}
+
+.barra-oscura__info h1 {
+  margin: 0;
+  font-size: clamp(1.2rem, 3.2vw, 1.65rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.barra-oscura__info p {
+  margin: 0.25rem 0 0;
+  font-size: clamp(0.84rem, 1.8vw, 0.96rem);
+  color: #cbd5e1;
+  overflow-wrap: anywhere;
+}
+
+.barra-oscura__dato {
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0.3rem 0 0;
+  color: #e2e8f0;
+  font-size: clamp(0.84rem, 1.8vw, 0.96rem);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.barra-oscura__redes {
+  margin-top: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.barra-oscura__red {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: clamp(0.84rem, 1.8vw, 0.96rem);
+  min-height: 36px;
+  padding: 0.1rem 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.barra-oscura__red:hover,
+.barra-oscura__red:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.barra-oscura__icono {
+  width: 16px;
+  height: 16px;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+}
+
+/* Contenedor principal */
+.contenedor {
+  width: min(1120px, 100% - clamp(1.25rem, 4vw, 2.5rem));
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem) 0 clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.seccion-menu {
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+/* Títulos de sección con líneas naranjas a los lados */
+.seccion-menu__titulo {
+  margin: 0 0 clamp(0.9rem, 2.5vw, 1.25rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 2vw, 1rem);
+  font-family: "FuenteSecciones", "Arial Narrow", Impact, "Arial Black", sans-serif;
+  font-size: clamp(1.45rem, 4.5vw, 2.6rem);
+  font-weight: 900;
+  font-stretch: condensed;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--barra);
+  overflow-wrap: anywhere;
+}
+
+.seccion-menu__titulo::before,
+.seccion-menu__titulo::after {
+  content: "";
+  flex: 1 1 18px;
+  min-width: 14px;
+  height: clamp(4px, 0.8vw, 6px);
+  background: var(--naranja-linea);
+}
+
+.grid-menu {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.9rem, 2.2vw, 1.25rem);
+}
+
+.tarjeta-platillo {
+  background: var(--tarjeta);
+  border-radius: var(--radio);
+  border-top: 4px solid var(--acento);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  padding: clamp(0.95rem, 2.8vw, 1.35rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.tarjeta-platillo__fila,
+.tarjeta-platillo__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--borde);
+  min-width: 0;
+}
+
+.tarjeta-platillo__lista .tarjeta-platillo__fila:last-child {
+  border-bottom: none;
+}
+
+/* Textos dentro de los bloques: tipografía normal */
+.tarjeta-platillo__titulo {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: clamp(0.94rem, 2.1vw, 1.12rem);
+  font-weight: 700;
+  color: var(--texto);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.tarjeta-platillo__precio {
+  font-weight: 700;
+  font-size: clamp(0.92rem, 2vw, 1.08rem);
+  color: var(--acento);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tarjeta-platillo__desc {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: clamp(0.86rem, 1.8vw, 0.95rem);
+  overflow-wrap: anywhere;
+}
+
+.tarjeta-platillo__sabores {
+  margin: 0.7rem 0 0;
+  color: var(--texto);
+  font-size: clamp(0.86rem, 1.8vw, 0.95rem);
+  overflow-wrap: anywhere;
+}
+
+.tarjeta-platillo__sabores strong {
+  font-weight: 800;
+}
+
+.tarjeta-platillo__incluye {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: clamp(0.86rem, 1.8vw, 0.95rem);
+  overflow-wrap: anywhere;
+}
+
+.tarjeta-platillo__incluye--top {
+  margin: 0 0 0.65rem;
+}
+
+.tarjeta-platillo__incluye strong {
+  color: var(--texto);
+  font-weight: 700;
+}
+
+/* Tableta y escritorio: cabecera en fila alineada a la izquierda */
+@media (min-width: 720px) {
+  .marca {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .barra-oscura__dato {
+    justify-content: flex-start;
+  }
+
+  .barra-oscura__redes {
+    align-items: flex-start;
+  }
+}
+
+/* Pantallas muy angostas (ej. 320px - 380px) */
+@media (max-width: 380px) {
+  .tarjeta-platillo__fila,
+  .tarjeta-platillo__cabecera {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+  }
+}
