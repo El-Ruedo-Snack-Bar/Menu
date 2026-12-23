@@ -7,6 +7,14 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- Filtro SVG oculto para el efecto de corte/irregularidad en títulos -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="chunky-cut">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
   <header class="barra-oscura">
     <div class="barra-oscura__contenido">
       <div class="marca">
@@ -33,13 +41,13 @@
               </svg>
               <span id="instagram-restaurante">Instagram</span>
             </a>
+            <a id="direccion-enlace" class="barra-oscura__red" href="#" target="_blank" rel="noopener noreferrer">
+              <svg class="barra-oscura__icono" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+              </svg>
+              <span id="direccion-restaurante"></span>
+            </a>
           </div>
-          <p class="barra-oscura__dato">
-            <svg class="barra-oscura__icono" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
-            </svg>
-            <span id="direccion-restaurante"></span>
-          </p>
         </div>
       </div>
     </div>
