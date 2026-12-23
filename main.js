@@ -90,7 +90,8 @@ const MENU_SECCIONES = [
     usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
-      incluye: "SUJETO A DISPONIBILIDAD",
+      incluye: "",
+      descripcion: "SUJETO A DISPONIBILIDAD",
       variantes: [
         { nombre: "ORDEN DE PAPAS A LA FRANCESA", precio: 95 },
         { nombre: "GUACAMOLE", precio: 125 },
@@ -141,7 +142,8 @@ const MENU_SECCIONES = [
     usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
-      incluye: "SUJETO A DISPONIBILIDAD.",
+      incluye: "",
+      descripcion: "SUJETO A DISPONIBILIDAD.",
       variantes: [
         { nombre: "AL ROMERO O SALSA DE VINO TINTO" },
         { nombre: "RIB EYE" },
@@ -260,9 +262,13 @@ const MENU_SECCIONES = [
     usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
-      incluye: "AL MOJO DE AJO / A LA DIABLA / A LA MANTEQUILLA.",
+      incluye: "",
       variantes: [
-        { nombre: "CAMARÓN AL GUSTO", precio: 195 },
+        {
+          nombre: "CAMARÓN AL GUSTO",
+          nota: "AL MOJO DE AJO / A LA DIABLA / A LA MANTEQUILLA.",
+          precio: 195
+        },
         { nombre: "CAMARÓN EMPANIZADO CON PHILADELPHIA", precio: 205 },
         { nombre: "CAMARÓN MOMIA (ENVUELTO CON TOCINO)", precio: 270 },
         { nombre: "CAMARÓN AL COCO", precio: 205 },
@@ -627,14 +633,25 @@ function pintarBloqueUnico(bloque) {
           ? `<span class="tarjeta-platillo__precio">${formatearDinero(v.precio)}</span>`
           : "";
 
+      const notaHTML = v.nota
+        ? `<p class="tarjeta-platillo__nota">${escaparHTML(v.nota)}</p>`
+        : "";
+
       return `
         <div class="tarjeta-platillo__fila">
-          <span class="tarjeta-platillo__titulo">${escaparHTML(v.nombre)}</span>
+          <div class="tarjeta-platillo__info">
+            <span class="tarjeta-platillo__titulo">${escaparHTML(v.nombre)}</span>
+            ${notaHTML}
+          </div>
           ${precioHTML}
         </div>
       `;
     })
     .join("");
+
+  const descripcionHTML = bloque.descripcion
+    ? `<p class="tarjeta-platillo__desc tarjeta-platillo__desc--top">${escaparHTML(bloque.descripcion)}</p>`
+    : "";
 
   const incluyeHTML = bloque.incluye
     ? `<p class="tarjeta-platillo__incluye tarjeta-platillo__incluye--top"><strong>Incluye:</strong> ${escaparHTML(bloque.incluye)}</p>`
@@ -647,6 +664,7 @@ function pintarBloqueUnico(bloque) {
   return `
     <article class="tarjeta-platillo tarjeta-platillo--bloque">
       <div>
+        ${descripcionHTML}
         ${incluyeHTML}
         <div class="tarjeta-platillo__lista">${variantesHTML}</div>
         ${saboresHTML}
