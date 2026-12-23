@@ -252,8 +252,9 @@ body {
 .tarjeta-platillo__cabecera {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 0.75rem;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  gap: clamp(0.5rem, 2vw, 1rem);
   padding: 0.45rem 0;
   border-bottom: none;
   min-width: 0;
@@ -263,23 +264,38 @@ body {
   border-bottom: none;
 }
 
+.tarjeta-platillo__info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 /* Textos dentro de los bloques: tipografía normal */
 .tarjeta-platillo__titulo {
   margin: 0;
+  flex: 1 1 auto;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  font-size: clamp(0.94rem, 2.1vw, 1.12rem);
+  font-size: clamp(0.9rem, 2vw, 1.12rem);
   font-weight: 700;
   color: var(--texto);
   overflow-wrap: anywhere;
   min-width: 0;
 }
 
+.tarjeta-platillo__nota {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: clamp(0.78rem, 1.7vw, 0.88rem);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
 .tarjeta-platillo__precio {
   font-weight: 700;
-  font-size: clamp(0.92rem, 2vw, 1.08rem);
+  font-size: clamp(0.9rem, 2vw, 1.08rem);
   color: var(--texto);
   white-space: nowrap;
   flex-shrink: 0;
+  text-align: right;
 }
 
 .tarjeta-platillo__desc {
@@ -287,6 +303,10 @@ body {
   color: var(--muted);
   font-size: clamp(0.86rem, 1.8vw, 0.95rem);
   overflow-wrap: anywhere;
+}
+
+.tarjeta-platillo__desc--top {
+  margin: 0 0 0.65rem;
 }
 
 .tarjeta-platillo__sabores {
@@ -333,11 +353,11 @@ body {
   }
 }
 
-/* Pantallas muy angostas (ej. 320px - 380px) */
+/* Pantallas muy angostas (ej. 320px - 380px): conservar precio a la derecha */
 @media (max-width: 380px) {
   .tarjeta-platillo__fila,
   .tarjeta-platillo__cabecera {
-    flex-wrap: wrap;
-    gap: 0.25rem 0.6rem;
+    flex-wrap: nowrap;
+    gap: 0.45rem;
   }
 }
