@@ -4,7 +4,7 @@
   --acento-oscuro: #143d55;
   --naranja-linea: #e66118;
   --fondo: #f7efe3;
-  --tarjeta: #ffffff;
+  --tarjeta: transparent;
   --texto: #1f2933;
   --muted: #52606d;
   --borde: #e3d8c6;
@@ -143,6 +143,39 @@ body {
   padding: clamp(1.5rem, 4vw, 2.5rem) 0 clamp(2.5rem, 6vw, 4.5rem);
 }
 
+/* Encabezados de grupo mayor (Alimentos / Bebidas) */
+.grupo-menu {
+  margin-bottom: clamp(2.75rem, 6vw, 4.25rem);
+}
+
+.grupo-menu:last-child {
+  margin-bottom: 0;
+}
+
+.grupo-menu__encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 clamp(1.75rem, 4.5vw, 2.85rem);
+}
+
+.grupo-menu__img {
+  display: block;
+  height: clamp(3.3rem, 9.5vw, 6.2rem);
+  width: auto;
+  max-width: min(92vw, 680px);
+  object-fit: contain;
+  mix-blend-mode: normal;
+}
+
+.grupo-menu__texto {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: clamp(2.2rem, 6.5vw, 3.9rem);
+  line-height: 1.05;
+  color: var(--barra);
+}
+
 .seccion-menu {
   margin-bottom: clamp(2rem, 5vw, 3rem);
 }
@@ -154,16 +187,36 @@ body {
   align-items: center;
   justify-content: center;
   gap: clamp(0.5rem, 2vw, 1rem);
-  font-family: "FuenteSecciones", "Arial Narrow", Impact, "Arial Black", sans-serif;
+  font-family: "Arial Narrow", Impact, "Arial Black", sans-serif;
   font-size: clamp(1.45rem, 4.5vw, 2.6rem);
   font-weight: 900;
   font-stretch: condensed;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   line-height: 1.05;
   text-transform: uppercase;
   text-align: center;
   color: var(--barra);
   overflow-wrap: anywhere;
+}
+
+.seccion-menu__texto {
+  display: inline-block;
+}
+
+.seccion-menu__media {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: min(74vw, 520px);
+}
+
+.seccion-menu__img {
+  display: block;
+  width: auto;
+  height: clamp(1.85rem, 5.4vw, 3.25rem);
+  max-width: 100%;
+  object-fit: contain;
+  mix-blend-mode: normal;
 }
 
 .seccion-menu__titulo::before,
@@ -181,12 +234,13 @@ body {
   gap: clamp(0.9rem, 2.2vw, 1.25rem);
 }
 
+/* Solo bloques transparentes, sin tocar imágenes ni divisores */
 .tarjeta-platillo {
-  background: var(--tarjeta);
-  border-radius: var(--radio);
-  border-top: 4px solid var(--acento);
-  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-  padding: clamp(0.95rem, 2.8vw, 1.35rem);
+  background: transparent;
+  border-radius: 0;
+  border-top: none;
+  box-shadow: none;
+  padding: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -200,8 +254,8 @@ body {
   justify-content: space-between;
   align-items: baseline;
   gap: 0.75rem;
-  padding: 0.4rem 0;
-  border-bottom: 1px solid var(--borde);
+  padding: 0.45rem 0;
+  border-bottom: none;
   min-width: 0;
 }
 
@@ -223,7 +277,7 @@ body {
 .tarjeta-platillo__precio {
   font-weight: 700;
   font-size: clamp(0.92rem, 2vw, 1.08rem);
-  color: var(--acento);
+  color: var(--texto);
   white-space: nowrap;
   flex-shrink: 0;
 }
