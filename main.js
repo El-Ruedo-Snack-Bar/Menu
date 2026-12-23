@@ -13,10 +13,20 @@ const DATOS_RESTAURANTE = {
   locale: "es-MX"
 };
 
+const RUTA_TITULOS_IMG = "assets";
+const EXTENSION_TITULOS_IMG = "png";
+
+const GRUPOS_MENU = [
+  { id: "alimentos", titulo: "Alimentos", img: "assets/alimentos.png" },
+  { id: "bebidas", titulo: "Bebidas", img: "assets/bebidas.png" }
+];
+
 const MENU_SECCIONES = [
   {
     id: "alitas",
+    grupo: "alimentos",
     titulo: "Alitas",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "FRITAS, EMPANIZADAS, BBQ, TAMARINDO, HABANERO, BUFALO Y MANGO HABANERO.",
       incluye: "",
@@ -30,7 +40,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "boneless",
+    grupo: "alimentos",
     titulo: "Boneless",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "BBQ, PIÑA, TAMARINDO, HABANERO PARMESANO, BUFALO Y MANGO HABANERO.",
       incluye: "PAPAS A LA FRANCESA",
@@ -43,7 +55,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "hamburguesas",
+    grupo: "alimentos",
     titulo: "Hamburguesas",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "PAPAS A LA FRANCESA",
@@ -57,7 +71,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "hot-dog",
+    grupo: "alimentos",
     titulo: "Hot Dog",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "PAPAS A LA FRANCESA",
@@ -69,7 +85,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "para-compartir",
+    grupo: "alimentos",
     titulo: "Para Compartir",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "SUJETO A DISPONIBILIDAD",
@@ -82,7 +100,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "nachos",
+    grupo: "alimentos",
     titulo: "Nachos",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -98,7 +118,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "especialidades",
+    grupo: "alimentos",
     titulo: "Especialidades",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -114,7 +136,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "cortes-finos",
+    grupo: "alimentos",
     titulo: "Cortes Finos",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "SUJETO A DISPONIBILIDAD.",
@@ -129,7 +153,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "fajitas-con-queso-gratinado",
+    grupo: "alimentos",
     titulo: "Fajitas Con Queso Gratinado",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -142,7 +168,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "alambres-con-queso-gratinado",
+    grupo: "alimentos",
     titulo: "Alambres Con Queso Gratinado",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -155,7 +183,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "queso-fundido",
+    grupo: "alimentos",
     titulo: "Queso Fundido",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -169,7 +199,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "pastas",
+    grupo: "alimentos",
     titulo: "Pastas",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -190,7 +222,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "arroz-frito",
+    grupo: "alimentos",
     titulo: "Arroz Frito",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -204,7 +238,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "molcajetes",
+    grupo: "alimentos",
     titulo: "Molcajetes",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -219,7 +255,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "camarones",
+    grupo: "alimentos",
     titulo: "Camarones",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "AL MOJO DE AJO / A LA DIABLA / A LA MANTEQUILLA.",
@@ -235,7 +273,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "ceviche-y-mariscos",
+    grupo: "alimentos",
     titulo: "Ceviche y Mariscos",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -249,7 +289,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "postres",
+    grupo: "alimentos",
     titulo: "Postres",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -261,7 +303,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "bebidas-sin-alcohol",
+    grupo: "bebidas",
     titulo: "Bebidas Sin Alcohol",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -285,7 +329,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "bebidas-con-alcohol",
+    grupo: "bebidas",
     titulo: "Bebidas Con Alcohol",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -326,7 +372,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "vinos",
+    grupo: "bebidas",
     titulo: "Vinos",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -338,7 +386,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "al-copeo",
+    grupo: "bebidas",
     titulo: "Al Copeo",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -379,7 +429,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "cervezas",
+    grupo: "bebidas",
     titulo: "Cervezas",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -401,7 +453,9 @@ const MENU_SECCIONES = [
   },
   {
     id: "micheladas",
+    grupo: "bebidas",
     titulo: "Micheladas",
+    usarImagenTitulo: true,
     bloqueUnico: {
       sabores: "",
       incluye: "",
@@ -421,6 +475,7 @@ const tituloEl = document.getElementById("titulo-restaurante");
 const subtituloEl = document.getElementById("subtitulo-restaurante");
 const pedidosEl = document.getElementById("pedidos-restaurante");
 const direccionEl = document.getElementById("direccion-restaurante");
+const direccionEnlaceEl = document.getElementById("direccion-enlace");
 const facebookEl = document.getElementById("facebook-restaurante");
 const facebookEnlaceEl = document.getElementById("facebook-enlace");
 const instagramEl = document.getElementById("instagram-restaurante");
@@ -443,6 +498,94 @@ const escaparHTML = (texto) =>
     "'": "&#39;"
   }[char]));
 
+function obtenerUrlMapa(direccion) {
+  const destino = encodeURIComponent((direccion || "").trim());
+  const esApple = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent);
+  return esApple
+    ? `https://maps.apple.com/?daddr=${destino}&dirflg=d`
+    : `https://www.google.com/maps/dir/?api=1&destination=${destino}`;
+}
+
+function obtenerSrcTitulo(sec) {
+  if (typeof sec.tituloImg === "string" && sec.tituloImg.trim()) {
+    return sec.tituloImg.trim();
+  }
+  const ext = (sec.tituloImgExt || EXTENSION_TITULOS_IMG).replace(/^\./, "");
+  return `${RUTA_TITULOS_IMG}/${sec.id}.${ext}`;
+}
+
+function renderTituloSeccion(sec) {
+  const textoSeguro = escaparHTML(sec.titulo);
+  const fallbackHTML = `<span class="seccion-menu__texto">${textoSeguro}</span>`;
+
+  if (!sec.usarImagenTitulo && !sec.tituloImg) {
+    return fallbackHTML;
+  }
+
+  const src = escaparHTML(obtenerSrcTitulo(sec));
+  return `
+    <span class="seccion-menu__media">
+      <img
+        class="seccion-menu__img"
+        src="${src}"
+        alt="${textoSeguro}"
+        loading="lazy"
+        decoding="async"
+      />
+    </span>
+  `;
+}
+
+function renderEncabezadoGrupo(grupo) {
+  const textoSeguro = escaparHTML(grupo.titulo);
+  const srcSeguro = escaparHTML(grupo.img);
+  return `
+    <div class="grupo-menu__encabezado">
+      <img
+        class="grupo-menu__img"
+        src="${srcSeguro}"
+        alt="${textoSeguro}"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  `;
+}
+
+function activarFallbackImagenesTitulo() {
+  if (!seccionesEl) return;
+  seccionesEl.querySelectorAll(".seccion-menu__img").forEach((img) => {
+    img.addEventListener(
+      "error",
+      () => {
+        const media = img.closest(".seccion-menu__media");
+        const texto = img.getAttribute("alt") || "";
+        if (media) {
+          media.outerHTML = `<span class="seccion-menu__texto">${escaparHTML(texto)}</span>`;
+        }
+      },
+      { once: true }
+    );
+  });
+}
+
+function activarFallbackImagenesGrupo() {
+  if (!seccionesEl) return;
+  seccionesEl.querySelectorAll(".grupo-menu__img").forEach((img) => {
+    img.addEventListener(
+      "error",
+      () => {
+        const encabezado = img.closest(".grupo-menu__encabezado");
+        const texto = img.getAttribute("alt") || "";
+        if (encabezado) {
+          encabezado.innerHTML = `<span class="grupo-menu__texto">${escaparHTML(texto)}</span>`;
+        }
+      },
+      { once: true }
+    );
+  });
+}
+
 function pintarCabecera() {
   document.title = DATOS_RESTAURANTE.nombre;
   if (tituloEl) tituloEl.textContent = DATOS_RESTAURANTE.nombre;
@@ -454,6 +597,9 @@ function pintarCabecera() {
   }
   if (direccionEl) {
     direccionEl.textContent = DATOS_RESTAURANTE.direccion || "";
+  }
+  if (direccionEnlaceEl && DATOS_RESTAURANTE.direccion) {
+    direccionEnlaceEl.href = obtenerUrlMapa(DATOS_RESTAURANTE.direccion);
   }
   if (facebookEl) {
     facebookEl.textContent = DATOS_RESTAURANTE.facebook || "Facebook";
@@ -517,56 +663,77 @@ function pintarMenu() {
     return;
   }
 
-  seccionesEl.innerHTML = MENU_SECCIONES
-    .map((sec) => {
-      const contenidoGrid = sec.bloqueUnico
-        ? pintarBloqueUnico(sec.bloqueUnico)
-        : (sec.platillos || [])
-            .map((platillo) => {
-              const saboresHTML = platillo.sabores
-                ? `<p class="tarjeta-platillo__sabores"><strong>Sabores:</strong> ${escaparHTML(platillo.sabores)}</p>`
-                : "";
+  seccionesEl.innerHTML = GRUPOS_MENU
+    .map((grupo) => {
+      const seccionesGrupo = MENU_SECCIONES.filter(
+        (sec) => (sec.grupo || "alimentos") === grupo.id
+      );
+      if (!seccionesGrupo.length) return "";
 
-              const incluyeHTML = platillo.incluye
-                ? `<p class="tarjeta-platillo__incluye"><strong>Incluye:</strong> ${escaparHTML(platillo.incluye)}</p>`
-                : "";
+      const seccionesHTML = seccionesGrupo
+        .map((sec) => {
+          const contenidoGrid = sec.bloqueUnico
+            ? pintarBloqueUnico(sec.bloqueUnico)
+            : (sec.platillos || [])
+                .map((platillo) => {
+                  const saboresHTML = platillo.sabores
+                    ? `<p class="tarjeta-platillo__sabores"><strong>Sabores:</strong> ${escaparHTML(platillo.sabores)}</p>`
+                    : "";
 
-              const descHTML =
-                !saboresHTML && !incluyeHTML && platillo.descripcion
-                  ? `<p class="tarjeta-platillo__desc">${escaparHTML(platillo.descripcion)}</p>`
-                  : "";
+                  const incluyeHTML = platillo.incluye
+                    ? `<p class="tarjeta-platillo__incluye"><strong>Incluye:</strong> ${escaparHTML(platillo.incluye)}</p>`
+                    : "";
 
-              const precioHTML =
-                typeof platillo.precio === "number" && !Number.isNaN(platillo.precio)
-                  ? `<span class="tarjeta-platillo__precio">${formatearDinero(platillo.precio)}</span>`
-                  : "";
+                  const descHTML =
+                    !saboresHTML && !incluyeHTML && platillo.descripcion
+                      ? `<p class="tarjeta-platillo__desc">${escaparHTML(platillo.descripcion)}</p>`
+                      : "";
 
-              return `
-                <article class="tarjeta-platillo">
-                  <div>
-                    <div class="tarjeta-platillo__cabecera">
-                      <h3 class="tarjeta-platillo__titulo">${escaparHTML(platillo.nombre)}</h3>
-                      ${precioHTML}
-                    </div>
-                    ${saboresHTML}
-                    ${incluyeHTML}
-                    ${descHTML}
-                  </div>
-                </article>
-              `;
-            })
-            .join("");
+                  const precioHTML =
+                    typeof platillo.precio === "number" && !Number.isNaN(platillo.precio)
+                      ? `<span class="tarjeta-platillo__precio">${formatearDinero(platillo.precio)}</span>`
+                      : "";
+
+                  return `
+                    <article class="tarjeta-platillo">
+                      <div>
+                        <div class="tarjeta-platillo__cabecera">
+                          <h3 class="tarjeta-platillo__titulo">${escaparHTML(platillo.nombre)}</h3>
+                          ${precioHTML}
+                        </div>
+                        ${saboresHTML}
+                        ${incluyeHTML}
+                        ${descHTML}
+                      </div>
+                    </article>
+                  `;
+                })
+                .join("");
+
+          return `
+            <section class="seccion-menu" data-seccion="${escaparHTML(sec.id)}">
+              <h2 class="seccion-menu__titulo">
+                ${renderTituloSeccion(sec)}
+              </h2>
+              <div class="grid-menu">
+                ${contenidoGrid}
+              </div>
+            </section>
+          `;
+        })
+        .join("");
 
       return `
-        <section class="seccion-menu" data-seccion="${escaparHTML(sec.id)}">
-          <h2 class="seccion-menu__titulo">${escaparHTML(sec.titulo)}</h2>
-          <div class="grid-menu">
-            ${contenidoGrid}
-          </div>
-        </section>
+        <div class="grupo-menu" data-grupo="${escaparHTML(grupo.id)}">
+          ${renderEncabezadoGrupo(grupo)}
+          ${seccionesHTML}
+        </div>
       `;
     })
     .join("");
+
+  activarFallbackImagenesGrupo();
+  activarFallbackImagenesTitulo();
 }
 
 pintarCabecera();
